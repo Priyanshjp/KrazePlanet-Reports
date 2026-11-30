@@ -13,7 +13,7 @@ This indicates a race condition in the team member invitation process, allowing 
 
 ## Steps to Reproduce
 
-1. Log in to the https://condition.pwnedbox.site/ using an authorized account.
+1. Log in to the https://condition.pwnedbox.site using an authorized account.
 2. Navigate to the **Team & Access** section.
 3. Click **Invite Member** and enter an email address.
 4. Select the required permissions, such as Technical.
