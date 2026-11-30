@@ -12,7 +12,7 @@ This indicates a race condition in the team member invitation process, allowing 
 
 ## Steps to Reproduce
 
-1. Visit https://condition.pwnedbox.site/ and log in.
+1. Visit condition.pwnedbox.site and log in.
 2. Navigate to **Team & Access** and click **Invite Member**.
 3. Enter an email address, select Technical permission, and intercept the invitation request.
 4. Send the request to Burp Suite Repeater and create multiple copies.
