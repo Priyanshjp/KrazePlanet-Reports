@@ -13,16 +13,12 @@ This indicates a race condition in the team member invitation process, allowing 
 
 ## Steps to Reproduce
 
-1. Log in to the https://condition.pwnedbox.site using an authorized account.
-2. Navigate to the **Team & Access** section.
-3. Click **Invite Member** and enter an email address.
-4. Select the required permissions, such as Technical.
-5. Click **Send Invitation** and intercept the POST request to `/team/memberships.php` using Burp Suite.
-6. Send the intercepted request to Burp Suite Repeater.
-7. Create multiple copies of the same request and group them together.
-8. Configure the Repeater group to send requests in parallel.
-9. Send all requests simultaneously.
-10. Open the Team & Access section and verify that multiple pending invitations have been created for the same email address.
+1. Visit https://condition.pwnedbox.site/ and log in.
+2. Navigate to **Team & Access** and click **Invite Member**.
+3. Enter an email address, select Technical permission, and intercept the invitation request.
+4. Send the request to Burp Suite Repeater and create multiple copies.
+5. Send all requests simultaneously using **Send group (parallel)**.
+6. Return to https://condition.pwnedbox.site/ and verify duplicate pending invitations for the same email address.
 
 ## POC (Proof of Concept)
 
