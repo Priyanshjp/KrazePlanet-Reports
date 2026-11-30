@@ -13,15 +13,10 @@ This indicates a potential race condition in the OTP resend rate-limiting mechan
 ## Steps to Reproduce
 
 1. Open https://counter.pwnedbox.site/verify.php and log in using a registered email address.
-2. Navigate to the OTP verification page.
-3. Click the **Resend Code** button and intercept the POST request to `/resend.php` using Burp Suite.
-4. Send the intercepted request to Burp Suite Repeater.
-5. Create multiple copies of the request and group them together.
-6. Configure the Repeater group to send requests in parallel.
-7. Send the grouped requests simultaneously.
-8. Observe the HTTP responses and check the email inbox for newly generated OTP messages.
-9. Verify that multiple OTP emails are received even when the resend limit has been reached.
-
+2. On the OTP verification page, click **Resend Code** and intercept the POST request to `/resend.php` using Burp Suite.
+3. Send the request to Repeater, create multiple copies, and group them together.
+4. Configure the group to send all requests in parallel and execute them simultaneously.
+5. Check the HTTP responses and email inbox to verify that multiple OTP emails are received despite the resend limit.
 ## POC (Proof of Concept)
 
 Screenshot 1: Intercepted POST request to `/resend.php` through Burp Suite.
