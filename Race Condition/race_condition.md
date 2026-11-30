@@ -12,15 +12,11 @@ This indicates a race condition in the survey submission and credit allocation p
 
 ## Steps to Reproduce
 
-1. Access https://race-condition.pwnedbox.site/ and log in to the application.
-2. Navigate to the account setup survey.
-3. Complete the survey and intercept the POST request to `/survey.php` using Burp Suite.
-4. Send the intercepted request to Burp Suite Repeater.
-5. Create multiple copies of the same request and group them together.
-6. Configure the Repeater group to send requests in parallel.
-7. Send all requests simultaneously.
-8. Observe the server responses and check the application's Billing History.
-9. Verify that multiple survey completion entries appear, each granting $100 in credits.
+1. Access https://race-condition.pwnedbox.site/ and log in.
+2. Navigate to the Account Setup Survey, complete it, and intercept the POST request to `/survey.php` using Burp Suite.
+3. Send the request to Repeater, create multiple copies, and group them together.
+4. Configure the group to send all requests in parallel and execute them simultaneously.
+5. Check the Billing History and verify that multiple $100 credit entries have been generated for the same survey.
     
 ## POC (Proof of Concept)
 
