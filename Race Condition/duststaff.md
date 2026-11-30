@@ -4,7 +4,7 @@ Dust - Race Condition in Folder Creation (Folder Limit Bypass)
 ## Description
 **Affected URL:** https://duststaff.pwnedbox.site/
 
-The folder creation functionality is vulnerable to a race condition. Sending multiple folder creation requests simultaneously allows multiple folders to be created, bypassing the intended folder limit of 10 folders.
+The folder creation functionality is vulnerable to a race condition that allows an authenticated user to bypass the application's intended folder creation limit. When multiple folder creation requests are submitted simultaneously, the server processes concurrent requests without properly enforcing the folder limit. As a result, multiple folders can be created even when the intended limit should prevent further creation. During testing, parallel requests sent through Burp Suite Repeater received successful responses, and multiple folders with the same name appeared in the folder listing. This indicates that the server-side validation is not handling concurrent folder creation requests safely. 
 
 ## Steps to Reproduce
 
