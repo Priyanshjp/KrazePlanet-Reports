@@ -11,7 +11,7 @@ The application accepts the negative quantity and uses it to reduce the total pa
 
 ## Steps to Reproduce
 
-1. Log in and add BreadPudding and Chocolate Brownie to the cart.
+1. Log into https://upserve.pwnedbox.site/ and add BreadPudding and Chocolate Brownie to the cart.
 2. Navigate to checkout and intercept the **Place Order** request using Burp Suite.
 3. Locate the Chocolate Brownie item in the JSON request body.
 4. Change its `quantity` value from `1` to `-1`.
