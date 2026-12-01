@@ -5,7 +5,13 @@ Phone OTP Bypass via Response Manipulation
 ## Description
 **Affected URL:** https://mobile.pwnedbox.site/
 
-The application allows phone OTP verification to be bypassed by modifying the server response in Burp Suite. Changing the verification status from `false` to `true` results in successful verification without entering the correct OTP.
+The application is vulnerable to Phone OTP Verification Bypass due to improper handling of the OTP verification response. During testing, it was observed that the application relies on a verification status received in the HTTP response to determine whether a phone number has been successfully verified.
+
+While registering an account, the application sends a six-digit OTP to the registered mobile number. When an incorrect OTP (`123456`) is submitted, the server initially returns a response indicating that verification has failed, with the parameter `"verify": false`.
+
+Using Burp Suite, the verification response can be intercepted and modified by changing the verification status from `false` to `true`. After forwarding the modified response to the browser, the application treats the phone number as successfully verified and allows access to the dashboard without entering the correct OTP.
+
+This demonstrates that the application's verification workflow can be manipulated through response modification. The application should not rely on client-side verification status to establish successful OTP validation. Verification must be enforced independently on the server side before granting access to protected functionality.
 
 ## Steps to Reproduce
 
