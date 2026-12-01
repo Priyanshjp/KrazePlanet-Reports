@@ -11,12 +11,11 @@ The application accepts the negative quantity and uses it to reduce the total pa
 
 ## Steps to Reproduce
 
-1. Log into https://upserve.pwnedbox.site/ and add BreadPudding and Chocolate Brownie to the cart.
-2. Navigate to checkout and intercept the **Place Order** request using Burp Suite.
-3. Locate the Chocolate Brownie item in the JSON request body.
-4. Change its `quantity` value from `1` to `-1`.
-5. Forward the modified request.
-6. Observe that the order is successfully placed with a reduced total of **$3.32 instead of $17.32**.
+1. Open https://upserve.pwnedbox.site/ and log in using a valid account.
+2. Add BreadPudding and Chocolate Brownie to the cart and navigate to checkout.
+3. Intercept the **Place Order** request using Burp Suite.
+4. Change the Chocolate Brownie `quantity` from `1` to `-1` in the JSON request body.
+5. Forward the modified request and observe that the order is successfully placed for **$3.32 instead of $17.32**.
 
 ## POC (Proof of Concept)
 
