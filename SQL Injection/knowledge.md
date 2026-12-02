@@ -9,18 +9,18 @@ The publication search functionality is vulnerable to Time-Based Blind SQL Injec
 
 ## Steps to Reproduce
 
-1. Open the application and navigate to the Publications section.
-2. Locate the Search Publications form.
-3. Enter a test value in the Author(s) field and submit the search request.
+1. Open the affected endpoint: https://knowledge.pwnedbox.site/index.php
+2. Navigate to the Publications section.
+3. Enter a test value in the Author(s) field and submit the search form.
 4. Intercept the POST request using Burp Suite.
-5. Send the intercepted request to Burp Suite Intruder and configure the `authors` parameter as the injection point.
+5. Send the request to Burp Suite Intruder and configure the `authors` parameter as the injection point.
 6. Test the following time-based SQL injection payload:
 
    `aa1'XOR(select(1)from(select(sleep(10)))a)XOR'Z`
 
-7. Execute the Intruder attack and compare the response times.
-8. Observe that the injected request takes approximately 10 seconds to receive a response.
-
+7. Execute the attack and compare the response times.
+8. Observe the approximately 10-second delay in the injected request.
+   
 ## POC (Proof of Concept)
 
 Screenshot 1: Publications search form showing the Author(s) input, intercepted POST request, and search response.
